@@ -41,16 +41,28 @@ export const SITE_META = {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: "smart-ticket",
-    slug: "smart-ticket",
-    domain: "Public Mobility",
-    scope: "B2C Mobile & B2B Operations",
-    title: "Smart Ticket: Mobile Ticketing & Transit Operations",
+    id: "ingestion-document-etl",
+    slug: "ingestion-document-etl",
+    domain: "数据平台",
+    scope: "Ingestion · 文档 ETL",
+    title: "Ingestion：文档 ETL 体验设计",
     description:
-      "Rebuilt a 2022 transit ticketing concept into a token-based system: offline QR passes, buy-now-start-later boarding and a privacy-safe operations console for transit staff, checked against WCAG 2.2 and European transit data standards.",
-    href: "/work/smart-ticket",
+      "为数据平台的 Ingestion 模块设计文档 ETL 体验：在节点画布上完成合同解析、按类型分类与字段抽取入结构化表，配以文件级运行监控和人工复核的交接设计；另含 Visual Data Prep 的 Join 配置与 API 参数契约及 Try-it 验证。",
+    href: "/work/ingestion-document-etl",
     imageAlt:
-      "The Smart Ticket operations console with fare revenue and an hourly boarding chart, beside a phone showing an active offline ticket with a QR code.",
+      "文档处理管道全景：合同 PDF 经解析与分类节点，分流至供货合同与服务合同两条分支，最终写入结构化数据表。",
+  },
+  {
+    id: "data-governance",
+    slug: "data-governance",
+    domain: "数据平台",
+    scope: "数据治理 · UX/UI",
+    title: "Data Governance：企业级数据治理体验设计",
+    description:
+      "面向企业级数据治理场景的体验设计：平台级导航与信息架构、把系统识别建议转化为可完成人工决策的分类分级工作流、标准落标的检查配置与结果定位，以及沉淀可复用的组件模式。",
+    href: "/work/data-governance",
+    imageAlt:
+      "数据治理概览工作台：展示数据资产、待复核与落标率统计，以及治理活动图表。",
   },
   {
     id: "automotive-b2b",
