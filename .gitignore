@@ -1,0 +1,11 @@
+node_modules
+.next
+dist
+.vinext
+.pnpm-store
+.cloudflare
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
