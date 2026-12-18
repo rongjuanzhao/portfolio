@@ -70,6 +70,15 @@ const zh = {
       imageAlt:
         "ERP 管理系统商机列表页：列表展示、高级搜索、自定义筛选与数据打标。",
     },
+    "visual-data-prep": {
+      domain: "数据平台",
+      scope: "Visual Data Prep · 交互设计",
+      title: "Visual Data Prep：可视化数据准备体验设计",
+      description:
+        "为数据工厂的可视化数据准备模块设计画布体验：以订单汇总任务为例，让用户在画布上理解数据依赖、配置算子并验证输出结果，覆盖节点摘要、字段跟随上游、输入输出对比预览，以及任务引导与中断恢复。",
+      imageAlt:
+        "数据画布：订单表经过筛选与聚合节点，形成地区销售额汇总。",
+    },
     "automotive-b2b": {
       domain: "欧洲汽车行业 B2B",
       scope: "需求探索 · 用户研究 · 产品策略",
@@ -334,6 +343,15 @@ const en: typeof zh = {
         "Took over an unused ERP demo and restructured the business and approval flows behind 40+ roles and 30+ sub-processes: using opportunity management as the main thread, improved form input and table retrieval efficiency, rebuilt detail-page information hierarchy, and built a component library for visual, behavioural and cognitive consistency. The system went live and won a 2021 Excellent Project Award.",
       imageAlt:
         "ERP opportunity list page: list layout, advanced search, saved filters and data tagging.",
+    },
+    "visual-data-prep": {
+      domain: "Data Platform",
+      scope: "Visual Data Prep · Interaction Design",
+      title: "Visual Data Prep: Visual Data Preparation Experience Design",
+      description:
+        "Designed the canvas experience for the Visual Data Prep module of the data factory: using an order-summary task to let users understand data dependencies, configure operators and validate outputs on one canvas - covering node summaries, fields inherited from upstream, side-by-side input/output previews, and task onboarding and interruption recovery.",
+      imageAlt:
+        "Data canvas: the orders table passes filter and aggregate nodes into a regional sales summary.",
     },
     "automotive-b2b": {
       domain: "European Automotive B2B",

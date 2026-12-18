@@ -77,6 +77,18 @@ export const CASE_STUDIES: CaseStudy[] = [
       "ERP 管理系统商机列表页：列表展示、高级搜索、自定义筛选与数据打标。",
   },
   {
+    id: "visual-data-prep",
+    slug: "visual-data-prep",
+    domain: "数据平台",
+    scope: "Visual Data Prep · 交互设计",
+    title: "Visual Data Prep：可视化数据准备体验设计",
+    description:
+      "为数据工厂的可视化数据准备模块设计画布体验：以订单汇总任务为例，让用户在画布上理解数据依赖、配置算子并验证输出结果，覆盖节点摘要、字段跟随上游、输入输出对比预览，以及任务引导与中断恢复。",
+    href: "/work/visual-data-prep",
+    imageAlt:
+      "数据画布：订单表经过筛选与聚合节点，形成地区销售额汇总。",
+  },
+  {
     id: "automotive-b2b",
     slug: "automotive-b2b",
     domain: "European Automotive B2B",
