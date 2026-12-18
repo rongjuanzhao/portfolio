@@ -65,6 +65,18 @@ export const CASE_STUDIES: CaseStudy[] = [
       "数据治理概览工作台：展示数据资产、待复核与落标率统计，以及治理活动图表。",
   },
   {
+    id: "erp",
+    slug: "erp",
+    domain: "企业内部系统",
+    scope: "ERP · 交互设计提案",
+    title: "ERP 管理系统体验改版",
+    description:
+      "接手一版未投入使用的 ERP demo，梳理 40+ 角色、30+ 子流程的业务与审批链路：以商机管理为主线，优化表单录入与表格检索效率、重构详情页信息层级，并沉淀组件库保证视觉、行为与认知一致。系统已上线并获 2021 年度优秀项目奖。",
+    href: "/work/erp",
+    imageAlt:
+      "ERP 管理系统商机列表页：列表展示、高级搜索、自定义筛选与数据打标。",
+  },
+  {
     id: "automotive-b2b",
     slug: "automotive-b2b",
     domain: "European Automotive B2B",

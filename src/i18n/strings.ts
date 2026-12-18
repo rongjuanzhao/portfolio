@@ -54,6 +54,15 @@ const zh = {
       imageAlt:
         "数据治理概览工作台：展示数据资产、待复核与落标率统计，以及治理活动图表。",
     },
+    "erp": {
+      domain: "企业内部系统",
+      scope: "ERP · 交互设计提案",
+      title: "ERP 管理系统体验改版",
+      description:
+        "接手一版未投入使用的 ERP demo，梳理 40+ 角色、30+ 子流程的业务与审批链路：以商机管理为主线，优化表单录入与表格检索效率、重构详情页信息层级，并沉淀组件库保证视觉、行为与认知一致。系统已上线并获 2021 年度优秀项目奖。",
+      imageAlt:
+        "ERP 管理系统商机列表页：列表展示、高级搜索、自定义筛选与数据打标。",
+    },
     "automotive-b2b": {
       domain: "欧洲汽车行业 B2B",
       scope: "需求探索 · 用户研究 · 产品策略",
@@ -181,6 +190,15 @@ const en: typeof zh = {
         "Experience design for enterprise data governance: platform-level navigation and information architecture, a classification workflow that turns system-suggested labels into human decisions, check configuration and result location for standard adoption, and reusable component patterns.",
       imageAlt:
         "Data governance overview workspace showing data assets, pending reviews and adoption statistics, and governance activity charts.",
+    },
+    "erp": {
+      domain: "Enterprise Internal System",
+      scope: "ERP · Interaction Design Proposal",
+      title: "ERP Management System Redesign",
+      description:
+        "Took over an unused ERP demo and restructured the business and approval flows behind 40+ roles and 30+ sub-processes: using opportunity management as the main thread, improved form input and table retrieval efficiency, rebuilt detail-page information hierarchy, and built a component library for visual, behavioural and cognitive consistency. The system went live and won a 2021 Excellent Project Award.",
+      imageAlt:
+        "ERP opportunity list page: list layout, advanced search, saved filters and data tagging.",
     },
     "automotive-b2b": {
       domain: "European Automotive B2B",
