@@ -4,8 +4,12 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Check, Copy, Linkedin, Mail } from "lucide-react";
 import { SITE_META } from "@/data/portfolio";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import { STRINGS } from "@/i18n/strings";
 
 export function SiteFooter() {
+  const { lang } = useLanguage();
+  const t = STRINGS[lang].footer;
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -28,14 +32,14 @@ export function SiteFooter() {
                 id="footer-explore-title"
                 className="text-title-md text-text-primary"
               >
-                Explore
+                {t.explore}
               </h2>
               <ul className="mt-md flex flex-col items-start gap-xs">
                 {[
-                  { label: "Work", href: "/" },
-                  { label: "About", href: "/about" },
-                  { label: "Contact", href: "/contact" },
-                  { label: "CV", href: "/cv" },
+                  { label: t.navWork, href: "/" },
+                  { label: t.navAbout, href: "/about" },
+                  { label: t.navContact, href: "/contact" },
+                  { label: t.navCv, href: "/cv" },
                 ].map((link) => (
                   <li key={link.label}>
                     <Link
@@ -54,7 +58,7 @@ export function SiteFooter() {
                 id="footer-contact-title"
                 className="text-title-md text-text-primary"
               >
-                Contact
+                {t.contact}
               </h2>
               <ul className="mt-md flex flex-col gap-sm">
                 <li className="flex items-center gap-sm">
@@ -93,10 +97,8 @@ export function SiteFooter() {
                       <button
                         type="button"
                         onClick={handleCopyEmail}
-                        aria-label={
-                          copied ? "Email copied" : "Copy email address"
-                        }
-                        title={copied ? "Copied!" : "Copy email address"}
+                        aria-label={copied ? t.copied : t.copyEmail}
+                        title={copied ? t.copiedTitle : t.copyEmail}
                         className="inline-flex size-xl cursor-pointer items-center justify-center rounded-sm text-text-link-default transition-[color,background-color] duration-fast hover:bg-bg-accent-brand-subtle hover:text-text-link-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-interactive-focus"
                       >
                         {copied ? (
@@ -114,30 +116,30 @@ export function SiteFooter() {
 
           <div className="mt-4xl flex flex-col gap-2xs text-center text-body-sm text-text-secondary">
             <p>
-              © 2026 Karolina Kita | All Rights Reserved |{" "}
+              {t.rights}{" "}
               <a
                 href={SITE_META.changelogUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-sm whitespace-nowrap text-text-link-default underline underline-offset-2 hover:text-text-link-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-interactive-focus"
               >
-                Version {SITE_META.version}
+                {t.versionPrefix} {SITE_META.version}
               </a>
             </p>
-            <p>Designed in Figma, prototyped &amp; built with Claude AI assistance</p>
+            <p>{t.builtWith}</p>
             <p>
               <Link
                 href="/privacy"
                 className="rounded-sm text-text-link-default underline underline-offset-2 hover:text-text-link-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-interactive-focus"
               >
-                Privacy
+                {t.privacy}
               </Link>{" "}
               |{" "}
               <Link
                 href="/accessibility"
                 className="rounded-sm text-text-link-default underline underline-offset-2 hover:text-text-link-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-interactive-focus"
               >
-                Accessibility
+                {t.accessibility}
               </Link>
             </p>
           </div>

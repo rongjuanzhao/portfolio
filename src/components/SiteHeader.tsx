@@ -4,16 +4,20 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import { STRINGS } from "@/i18n/strings";
 
 const NAV_ITEMS = [
-  { label: "Work 工作", href: "/", key: "work" },
-  { label: "About 关于", href: "/about", key: "about" },
-  { label: "Contact 联系方式", href: "/contact", key: "contact" },
-];
+  { href: "/", key: "work" },
+  { href: "/about", key: "about" },
+  { href: "/contact", key: "contact" },
+] as const;
 
 export function SiteHeader({ activeKey = "work" }: { activeKey?: string }) {
   const { theme, setTheme } = useTheme();
+  const { lang, setLang } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
+  const t = STRINGS[lang];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4);
@@ -76,7 +80,7 @@ export function SiteHeader({ activeKey = "work" }: { activeKey?: string }) {
                         />
                       </span>
                     )}
-                    {item.label}
+                    {t.nav[item.key]}
                   </Link>
                 </li>
               );
@@ -85,7 +89,61 @@ export function SiteHeader({ activeKey = "work" }: { activeKey?: string }) {
         </nav>
 
         <div className="justify-self-end">
-          <div
+          <div className="isolate flex items-center gap-xs">
+            <div
+              role="group"
+              aria-label={t.langToggle.label}
+              className="kb-lang-toggle isolate inline-flex items-center rounded-md border border-border-subtle bg-bg-surface-raised p-2xs shadow-kb-sm"
+            >
+              <button
+                type="button"
+                data-lang-option="zh"
+                aria-pressed={lang === "zh"}
+                aria-label={t.langToggle.ariaZh}
+                title={t.langToggle.ariaZh}
+                onClick={() => setLang("zh")}
+                className="relative inline-flex cursor-pointer items-center justify-center rounded-sm px-sm py-xs text-label-md text-text-secondary transition-[color,background-color] duration-medium ease-standard not-aria-pressed:hover:bg-bg-surface-default not-aria-pressed:hover:text-text-primary aria-pressed:text-text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-interactive-focus"
+              >
+                <span
+                  data-lang-pill="zh"
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 -z-10 rounded-sm border border-transparent bg-bg-accent-brand shadow-kb-sm transition-opacity duration-fast ${
+                    lang === "zh" ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  <span
+                    data-lang-pill-underline=""
+                    className="absolute inset-x-2xs bottom-2xs translate-y-full border-b-2 border-current"
+                  />
+                </span>
+                {t.langToggle.optionZh}
+              </button>
+              <button
+                type="button"
+                data-lang-option="en"
+                aria-pressed={lang === "en"}
+                aria-label={t.langToggle.ariaEn}
+                title={t.langToggle.ariaEn}
+                onClick={() => setLang("en")}
+                className="relative inline-flex cursor-pointer items-center justify-center rounded-sm px-sm py-xs text-label-md text-text-secondary transition-[color,background-color] duration-medium ease-standard not-aria-pressed:hover:bg-bg-surface-default not-aria-pressed:hover:text-text-primary aria-pressed:text-text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-interactive-focus"
+              >
+                <span
+                  data-lang-pill="en"
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 -z-10 rounded-sm border border-transparent bg-bg-accent-brand shadow-kb-sm transition-opacity duration-fast ${
+                    lang === "en" ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  <span
+                    data-lang-pill-underline=""
+                    className="absolute inset-x-2xs bottom-2xs translate-y-full border-b-2 border-current"
+                  />
+                </span>
+                {t.langToggle.optionEn}
+              </button>
+            </div>
+
+            <div
             role="group"
             aria-label="Colour theme"
             className="kb-theme-toggle isolate inline-flex items-center rounded-md border border-border-subtle bg-bg-surface-raised p-2xs shadow-kb-sm"
@@ -136,6 +194,7 @@ export function SiteHeader({ activeKey = "work" }: { activeKey?: string }) {
                 className={theme === "dark" ? "fill-current" : ""}
               />
             </button>
+            </div>
           </div>
         </div>
       </div>

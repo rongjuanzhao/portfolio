@@ -1,9 +1,16 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CASE_STUDIES } from "@/data/portfolio";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import { STRINGS } from "@/i18n/strings";
 
 export function WorkSection() {
+  const { lang } = useLanguage();
+  const t = STRINGS[lang];
+
   return (
     <section
       id="enterprise-cases"
@@ -20,31 +27,31 @@ export function WorkSection() {
                   tabIndex={-1}
                   className="min-w-0 scroll-mt-lg font-display text-headline-lg text-balance text-text-primary focus:outline-none lg:text-display-sm"
                 >
-                  Selected Work &amp; Case Studies
+                  {t.work.title}
                 </h2>
               </div>
               <p className="text-body-lg text-text-secondary">
-                A closer look at how I tackle complex B2B workflows, structure
-                dense data, and collaborate with product teams to solve real
-                business problems.
+                {t.work.subtitle}
               </p>
             </div>
 
             <aside
-              aria-label="Confidentiality note"
+              aria-label={t.work.ndaStrong}
               className="rounded-md border border-status-warning-border bg-status-warning-surface p-lg text-body-lg text-status-warning-text"
             >
               <p>
-                Due to confidentiality and{" "}
-                <strong className="font-semibold">NDAs</strong>, client names,
-                product names and sensitive business data in the case studies
-                have been anonymised. In-depth walkthroughs of proprietary flows
-                are available during interviews.
+                {t.work.ndaBefore}{" "}
+                <strong className="font-semibold">{t.work.ndaStrong}</strong>
+                {t.work.ndaAfter}
               </p>
             </aside>
 
             <ul className="flex flex-col gap-md">
-              {CASE_STUDIES.map((study) => (
+              {CASE_STUDIES.map((study) => {
+                const cs =
+                  t.caseStudies[study.id as keyof typeof t.caseStudies] ??
+                  study;
+                return (
                 <li key={study.id}>
                   <article
                     data-card=""
@@ -56,7 +63,7 @@ export function WorkSection() {
                       <div className="relative aspect-case w-full max-w-full overflow-hidden rounded-md border border-border-subtle bg-bg-surface-subtle">
                         <div
                           role="img"
-                          aria-label={study.imageAlt}
+                          aria-label={cs.imageAlt}
                           className="absolute -inset-px flex h-[calc(100%+2px)] w-[calc(100%+2px)] items-center justify-center bg-bg-surface-default transition-transform duration-slow ease-standard motion-safe:group-hover/thumb:scale-[1.02]"
                         />
                       </div>
@@ -71,23 +78,23 @@ export function WorkSection() {
 
                     <div className="flex w-full min-w-0 flex-col items-start gap-xs">
                       <p className="text-label-md text-text-secondary uppercase">
-                        <span>{study.domain}</span>{" "}
-                        <span className="bullet-before">{study.scope}</span>
+                        <span>{cs.domain}</span>{" "}
+                        <span className="bullet-before">{cs.scope}</span>
                       </p>
                       <h3
                         id={`case-${study.id}`}
                         className="w-full text-title-md font-semibold text-pretty text-text-primary"
                       >
-                        {study.title}
+                        {cs.title}
                       </h3>
                       <p className="text-body-md text-text-secondary">
-                        {study.description}
+                        {cs.description}
                       </p>
                       <Link
                         href={study.href}
                         className="group/button inline-flex cursor-pointer items-center justify-center gap-xs rounded-md border border-transparent py-xs text-center text-label-lg font-semibold text-text-primary decoration-1 underline-offset-4 transition-[background-color,border-color,color,box-shadow] duration-fast ease-standard hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-interactive-focus"
                       >
-                        <span>View Case Study</span>
+                        <span>{t.work.viewCase}</span>
                         <ArrowRight
                           size={16}
                           strokeWidth={2}
@@ -98,7 +105,8 @@ export function WorkSection() {
                     </div>
                   </article>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </div>
         </div>

@@ -1,8 +1,15 @@
+"use client";
+
 import React from "react";
 import { ArrowUpRight, BookOpen, Figma, Github } from "lucide-react";
 import { SITE_META } from "@/data/portfolio";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import { STRINGS } from "@/i18n/strings";
 
 export function BehindDesignSection() {
+  const { lang } = useLanguage();
+  const t = STRINGS[lang].behindDesign;
+
   return (
     <section
       id="behind-the-design"
@@ -19,15 +26,12 @@ export function BehindDesignSection() {
                   tabIndex={-1}
                   className="min-w-0 scroll-mt-lg text-title-md font-semibold text-text-primary focus:outline-none"
                 >
-                  Behind the Design
+                  {t.title}
                 </h3>
               </div>
               <div className="flex flex-col gap-md">
                 <p className="text-body-md text-text-secondary">
-                  I treat design handoff seriously. Components and flows are
-                  organised with clear states, responsive layouts, and practical
-                  documentation so developers don’t have to guess how things
-                  should behave.
+                  {t.body}
                 </p>
                 <div className="flex flex-wrap gap-x-lg gap-y-sm">
                   <a
@@ -37,7 +41,7 @@ export function BehindDesignSection() {
                     className="group/link inline-flex items-center gap-2xs rounded-sm border-y border-transparent py-xs text-label-lg font-semibold text-text-primary decoration-1 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-interactive-focus"
                   >
                     <Figma size={16} strokeWidth={2} aria-hidden="true" className="shrink-0" />
-                    <span>Explore the Figma Workspace</span>
+                    <span>{t.figma}</span>
                     <ArrowUpRight
                       size={16}
                       strokeWidth={2}
@@ -52,7 +56,7 @@ export function BehindDesignSection() {
                     className="group/link inline-flex items-center gap-2xs rounded-sm border-y border-transparent py-xs text-label-lg font-semibold text-text-primary decoration-1 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-interactive-focus"
                   >
                     <Github size={16} strokeWidth={2} aria-hidden="true" className="shrink-0" />
-                    <span>Explore the Code on GitHub</span>
+                    <span>{t.github}</span>
                     <ArrowUpRight
                       size={16}
                       strokeWidth={2}
@@ -67,7 +71,7 @@ export function BehindDesignSection() {
                     className="group/link inline-flex items-center gap-2xs rounded-sm border-y border-transparent py-xs text-label-lg font-semibold text-text-primary decoration-1 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-interactive-focus"
                   >
                     <BookOpen size={16} strokeWidth={2} aria-hidden="true" className="shrink-0" />
-                    <span>Explore the Storybook Library</span>
+                    <span>{t.storybook}</span>
                     <ArrowUpRight
                       size={16}
                       strokeWidth={2}

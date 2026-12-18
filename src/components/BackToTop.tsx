@@ -2,8 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageProvider";
+import { STRINGS } from "@/i18n/strings";
 
 export function BackToTop() {
+  const { lang } = useLanguage();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -21,8 +24,8 @@ export function BackToTop() {
     <button
       type="button"
       onClick={scrollToTop}
-      aria-label="Back to top"
-      title="Back to top"
+      aria-label={STRINGS[lang].backToTop}
+      title={STRINGS[lang].backToTop}
       className={`fixed right-md bottom-md z-overlay inline-flex size-2xl cursor-pointer items-center justify-center rounded-full border border-border-subtle bg-bg-surface-raised text-text-primary shadow-kb-md transition-[opacity,transform,background-color,border-color] duration-medium ease-standard hover:border-border-interactive-hover hover:bg-bg-surface-default active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-interactive-focus print:hidden ${
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"
