@@ -28,7 +28,7 @@ const zh = {
     role: "高级产品设计师",
     title: "复杂企业软件的清晰度",
     intro:
-      "我已经花了 8+ 年时间，主要在 B2B 和企业平台工作，把杂乱、数据密集的工作流程变成清晰、可用的数字产品。我有心理学背景，专注于人们实际如何思考和工作——将实践研究与工程师可以轻松构建的扎实设计系统结合起来。",
+      "我已经花了 9+ 年时间，主要在 B2B 和企业平台工作，把杂乱、数据密集的工作流程变成清晰、可用的数字产品。我有心理学背景，专注于人们实际如何思考和工作——将实践研究与工程师可以轻松构建的扎实设计系统结合起来。",
     explore: "探索案例研究",
     viewCv: "查看简历",
   },
@@ -105,22 +105,36 @@ const zh = {
     rangeSingle: (start: number, total: number) =>
       `第 ${start} 条 / 共 ${total} 条`,
     people: {
-      "stewart-wilson": { role: "UX 总监" },
-      "gavin-harvey": { role: "首席产品设计师" },
+      "stewart-wilson": {
+        role: "UX 总监",
+        quote:
+          "Karolina 作为 UX 设计师具备扎实而全面的能力，能够快速理解我们复杂的企业级产品领域，通过对新功能的探索、设计与验证，以及对研究、规范和设计系统的贡献，为用户体验带来了显著提升……",
+      },
+      "gavin-harvey": {
+        role: "首席产品设计师",
+        quote:
+          "Karolina 最大的优势之一，是能够理解复杂问题、将其拆解，并以很高的标准提出解决方案。她的文档一直非常出色，清晰地记录了研究发现、设计思路以及决策背后的依据。",
+      },
       "weronika-dobrowolska": {
         role: "资深 UX 设计师",
         contextNote: "曾于 GlobalLogic Poland 共事",
+        quote:
+          "Karolina 是一位非常多面的 UX/UI 设计师，她的心理学背景在制定产品策略和理解用户需求时始终是巨大的优势。她兼具战略思维和对细节的敏锐洞察，深刻理解设计原则，并能在工作中运用自如。",
       },
       "natalia-jeszke": {
         role: "前端开发工程师",
         contextNote: "曾于 Programado 共事",
+        quote:
+          "我特别欣赏的是她乐于与开发者讨论。她总是愿意解释自己的思路、回答问题，并探索不同的方案，以找到最佳的解决方式。",
       },
       "angelika-kuzbit": {
         role: "心理学家",
         contextNote: "曾于 Cinkciarz.pl 共事",
         translatedFrom: "译自波兰语",
+        quote:
+          "Karolina 在设计、分析以及研究和开展用户研究方面展现了出色的能力。她拥有广博的知识和技能，能够以富有创造力、认真、严谨且高质量的方式完成每一项任务。",
       },
-    } as Record<string, { role: string; contextNote?: string; translatedFrom?: string }>,
+    } as Record<string, { role: string; quote: string; contextNote?: string; translatedFrom?: string }>,
   },
   behindDesign: {
     title: "设计背后的思考",
@@ -279,7 +293,7 @@ const en: typeof zh = {
     role: "Senior Product Designer",
     title: "Clarity for Complex Enterprise Software",
     intro:
-      "I have spent 8+ years, mostly on B2B and enterprise platforms, turning messy, data-heavy workflows into clear, usable digital products. With a background in psychology, I focus on how people actually think and work - combining practical research with solid design systems that engineers can easily build.",
+      "I have spent 9+ years, mostly on B2B and enterprise platforms, turning messy, data-heavy workflows into clear, usable digital products. With a background in psychology, I focus on how people actually think and work - combining practical research with solid design systems that engineers can easily build.",
     explore: "Explore Case Studies",
     viewCv: "View CV",
   },
@@ -358,22 +372,36 @@ const en: typeof zh = {
       `${start} - ${end} of ${total}`,
     rangeSingle: (start: number, total: number) => `${start} of ${total}`,
     people: {
-      "stewart-wilson": { role: "UX Director" },
-      "gavin-harvey": { role: "Lead Product Designer" },
+      "stewart-wilson": {
+        role: "UX Director",
+        quote:
+          "Karolina has a strong, balanced skillset as a UX designer and was able to quickly build an understanding of our complex, enterprise product domain, delivering significant improvements to the user experience through her discovery, design and validation of new features, and her contributions to research, standards and the design system…",
+      },
+      "gavin-harvey": {
+        role: "Lead Product Designer",
+        quote:
+          "One of Karolina's biggest strengths is her ability to understand complex problems, break them down and develop solutions to a very high standard. Her documentation was consistently outstanding, clearly capturing research findings, design thinking and the rationale behind decisions.",
+      },
       "weronika-dobrowolska": {
         role: "Senior UX Designer",
         contextNote: "Worked together at GlobalLogic Poland",
+        quote:
+          "Karolina is an incredibly versatile UX/UI Designer whose background in psychology has always been a tremendous asset when shaping product strategies and understanding user needs. She combines strategic thinking with a keen eye for detail and has a deep understanding of design principles that she applies effortlessly in her work.",
       },
       "natalia-jeszke": {
         role: "Frontend Developer",
         contextNote: "Worked together at Programado",
+        quote:
+          "What I particularly appreciated was her openness to discussions with developers. She was always willing to explain her thinking, answer questions, and explore different approaches to find the best solution.",
       },
       "angelika-kuzbit": {
         role: "Psychologist",
         contextNote: "Worked together at Cinkciarz.pl",
         translatedFrom: "Translated from Polish",
+        quote:
+          "Karolina showed strong skills in design, analysis, and in creating and conducting research. Karolina has broad knowledge and skills that allow a creative, conscientious, precise and high-quality approach to every task she takes on.",
       },
-    } as Record<string, { role: string; contextNote?: string; translatedFrom?: string }>,
+    } as Record<string, { role: string; quote: string; contextNote?: string; translatedFrom?: string }>,
   },
   behindDesign: {
     title: "Behind the Design",

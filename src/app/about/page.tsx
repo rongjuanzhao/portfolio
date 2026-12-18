@@ -9,7 +9,7 @@ import { FaqSection } from "@/components/about/FaqSection";
 export const metadata: Metadata = {
   title: "About - Karolina Kita",
   description:
-    "Background, principles and career of Karolina Kita, a Senior Product Designer with a psychology degree who works on enterprise workflows and design systems.",
+    "Background, principles and career of Karolina Kita, a Senior UX Designer who focuses on enterprise workflows, complex B2B platforms and design systems.",
 };
 
 export default function AboutPage() {

@@ -207,7 +207,7 @@ export function TestimonialsSection() {
                       cite={SITE_META.recommendationsUrl}
                       className="row-start-2 text-body-md text-text-secondary"
                     >
-                      <p>{item.quote}</p>
+                      <p>{person.quote ?? item.quote}</p>
                     </blockquote>
 
                     {(person.translatedFrom || person.contextNote) && (
