@@ -24,6 +24,72 @@
   --radius-xl: 16px;
 }
 
+/*
+ * Expose the colour tokens defined on :root / :root.dark below as Tailwind
+ * utilities (bg-bg-canvas, text-text-primary, border-border-subtle, …).
+ * `inline` keeps the var() reference in the generated utility, so the
+ * .dark overrides and prefers-contrast tweaks keep working at runtime.
+ */
+@theme inline {
+  --color-bg-canvas: var(--bg-canvas);
+  --color-bg-canvas-translucent: var(--bg-canvas-translucent);
+  --color-bg-surface-default: var(--bg-surface-default);
+  --color-bg-surface-raised: var(--bg-surface-raised);
+  --color-bg-surface-subtle: var(--bg-surface-subtle);
+  --color-bg-overlay: var(--bg-overlay);
+  --color-bg-footer: var(--bg-footer);
+  --color-bg-accent-brand: var(--bg-accent-brand);
+  --color-bg-accent-brand-subtle: var(--bg-accent-brand-subtle);
+  --color-bg-badge-default: var(--bg-badge-default);
+
+  --color-bg-interactive-primary-default: var(--bg-interactive-primary-default);
+  --color-bg-interactive-primary-hover: var(--bg-interactive-primary-hover);
+  --color-bg-interactive-primary-active: var(--bg-interactive-primary-active);
+  --color-bg-interactive-secondary-default: var(--bg-interactive-secondary-default);
+  --color-bg-interactive-secondary-hover: var(--bg-interactive-secondary-hover);
+  --color-bg-interactive-secondary-active: var(--bg-interactive-secondary-active);
+  --color-bg-interactive-subtle-default: var(--bg-interactive-subtle-default);
+  --color-bg-interactive-subtle-hover: var(--bg-interactive-subtle-hover);
+  --color-bg-interactive-subtle-active: var(--bg-interactive-subtle-active);
+  --color-bg-interactive-disabled: var(--bg-interactive-disabled);
+
+  --color-bg-avatar-base: var(--bg-avatar-base);
+  --color-bg-avatar-glow-warm: var(--bg-avatar-glow-warm);
+  --color-bg-avatar-glow-cold: var(--bg-avatar-glow-cold);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-on-accent: var(--text-on-accent);
+  --color-text-brand-accent: var(--text-brand-accent);
+  --color-text-link-default: var(--text-link-default);
+  --color-text-link-hover: var(--text-link-hover);
+  --color-text-interactive-primary: var(--text-interactive-primary);
+  --color-text-interactive-secondary: var(--text-interactive-secondary);
+  --color-text-interactive-disabled: var(--text-interactive-disabled);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-focus: var(--border-focus);
+  --color-border-interactive-default: var(--border-interactive-default);
+  --color-border-interactive-hover: var(--border-interactive-hover);
+  --color-border-interactive-focus: var(--border-interactive-focus);
+  --color-border-interactive-disabled: var(--border-interactive-disabled);
+
+  --color-status-success-surface: var(--status-success-surface);
+  --color-status-success-text: var(--status-success-text);
+  --color-status-success-border: var(--status-success-border);
+  --color-status-error-surface: var(--status-error-surface);
+  --color-status-error-text: var(--status-error-text);
+  --color-status-error-border: var(--status-error-border);
+  --color-status-warning-surface: var(--status-warning-surface);
+  --color-status-warning-text: var(--status-warning-text);
+  --color-status-warning-border: var(--status-warning-border);
+  --color-status-info-surface: var(--status-info-surface);
+  --color-status-info-text: var(--status-info-text);
+  --color-status-info-border: var(--status-info-border);
+}
+
 :root {
   --motion-duration-fast: 0.15s;
   --motion-duration-medium: 0.24s;

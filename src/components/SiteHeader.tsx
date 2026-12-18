@@ -6,9 +6,9 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
 const NAV_ITEMS = [
-  { label: "Work", href: "/", key: "work" },
-  { label: "About", href: "/about", key: "about" },
-  { label: "Contact", href: "/contact", key: "contact" },
+  { label: "Work 工作", href: "/", key: "work" },
+  { label: "About 关于", href: "/about", key: "about" },
+  { label: "Contact 联系方式", href: "/contact", key: "contact" },
 ];
 
 export function SiteHeader({ activeKey = "work" }: { activeKey?: string }) {
